@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PF Coach — PWA</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0c10"/>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="safe">
+<header class="safe">
+  <h1>PF Coach</h1>
+  <div class="right">
+    <button id="themeToggle" aria-label="Toggle theme">Theme</button>
+  </div>
+  <p>Planet Fitness–friendly • Functional strength • PWA (offline-ready)</p>
+</header>
+
+<section class="controls safe">
+  <div class="row">
+    <label for="daySelect">Workout:</label>
+    <select id="daySelect" aria-label="Workout day"></select>
+  </div>
+  <div class="row">
+    <label for="dateInput">Date:</label>
+    <input type="date" id="dateInput"/>
+  </div>
+  <div class="row">
+    <button id="exportBtn" title="Export all logs as CSV">Export CSV</button>
+    <button id="clearAllBtn" title="Deletes ALL saved logs">Delete ALL Logs</button>
+  </div>
+</section>
+
+<main id="workoutContainer"></main>
+
+<div class="fixed-save safe">
+  <button id="loadPrevAll">Load Prev for All</button>
+  <button id="saveAll" class="primary">Save All</button>
+</div>
+
+<footer class="safe">
+  <details>
+    <summary>How to use</summary>
+    <ol>
+      <li>Select your workout day.</li>
+      <li>Pick a substitution if needed and tap <em>Video</em> for demos.</li>
+      <li>Enter weight and reps (or seconds for time-based) per set.</li>
+      <li>Use <strong>Save All</strong> to commit all exercises at once. Your data stays on-device.</li>
+      <li>When you hit the top of the rep range for all sets, watch for a green suggestion to add weight next time (+5 lb upper, +10 lb lower).</li>
+    </ol>
+  </details>
+</footer>
+
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW reg failed', err));
+  });
+}
+</script>
+</body>
+</html>
